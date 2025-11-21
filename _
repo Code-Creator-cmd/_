@@ -1,0 +1,47 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "ZerksLightningCash",
+   Icon = 0,
+   LoadingTitle = "Welcome to ZerksLightningCash",
+   LoadingSubtitle = "by ZerksLightningCash",
+   Theme = "Default",
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false,
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil,
+      FileName = "ZerksHub"
+   },
+   Discord = {
+      Enabled = true,
+      Invite = "7pCf6Pkp",
+      RememberJoins = true
+   },
+   KeySystem = false
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+local DiscordLabel = Tab:CreateLabel("Join our Discord: https://discord.gg/7pCf6Pkp")
+
+local MoneyButton = Tab:CreateButton({
+   Name = "Give 5000 Money",
+   Callback = function()
+       game:GetService("ReplicatedStorage"):WaitForChild("GiveMoneyEvent"):FireServer(5000)
+   end
+})
+
+local XPButton = Tab:CreateButton({
+   Name = "Give Huge XP",
+   Callback = function()
+       game:GetService("ReplicatedStorage"):WaitForChild("AddXPEvent"):FireServer(100000000000)
+   end
+})
+
+local HighscoreButton = Tab:CreateButton({
+   Name = "Instant 10M Highscore",
+   Callback = function()
+       game:GetService("ReplicatedStorage"):WaitForChild("UpdateHighscoreEvent"):FireServer(10000000)
+   end
+})
